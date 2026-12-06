@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/singularity-telemetry-crimson.svg" alt="Mission telemetry" width="44.7%">
+  <img src="./assets/singularity-telemetry-crimson.svg" alt="Mission telemetry" width="44.6%">
   <img src="./assets/departures-timetable-crimson.svg" alt="Contribution timetable" width="44.6%">
 </p>
 
