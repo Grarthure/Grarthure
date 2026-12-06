@@ -19,25 +19,25 @@
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
 </div>
 
-## Hello, I'm Asliddin
-
-I build interfaces for the web. My work starts with a layout and a feeling, then grows through small experiments until it is solid enough to ship.
-
-I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, and like backends that stay out of the way, like Firebase and Supabase. This profile is a quiet garden of projects, rebuilt one bloom at a time.
+<div align="center">
+  <img src="./assets/about-title.svg" alt="About" width="760" />
+</div>
 
 <a href="#">
   <img src="./assets/flora-left.png" alt="Red spider lily" width="190" align="right" />
 </a>
 
-### Current focus
+**Frontend Developer** focused on building modern web applications using React, Next.js, JavaScript, TypeScript, Tailwind CSS, and other modern web technologies.
 
-- Building **Persona**, an interest-based social platform
-- Redesigning my portfolio and resume
-- Preparing for my first freelance project
-- Sharpening animation and motion in the UI
-- Writing cleaner, more reusable components
+Founder of **Persona**, an interest-based social platform currently in development, where I lead frontend architecture, interface development, and product implementation.
+
+Focused on scalable frontend architecture, reusable component systems, web performance, accessibility, and thoughtful UI/UX engineering.
 
 <br clear="all" />
+
+<div align="center">
+  <img src="./assets/focus.svg" alt="Current focus: developing Persona, an interest-based social platform; expanding my skills toward full-stack development; refining my portfolio and professional presence; preparing to take on my first freelance project; exploring advanced UI animation and motion design; improving component architecture, reusability, and code quality" width="760" />
+</div>
 
 <div align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
