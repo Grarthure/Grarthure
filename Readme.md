@@ -79,12 +79,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## GitHub activity
 
-[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Grarthure&show_icons=true&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9&icon_color=d3202c&ring_color=d3202c)](https://github.com/Grarthure)[![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Grarthure&layout=compact&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure)
-
-<p align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
-</p>
-
+[![GitHub stats](https://vercel.app)](https://github.com/Grarthure)[![Top languages](https://vercel.app)](https://github.com/Grarthure)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -92,7 +87,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## Coding activity
 
-![Contribution activity](https://github-readme-activity-graph.vercel.app/graph?username=Grarthure&bg_color=0d0405&color=b9a9a9&line=d3202c&point=ff5a3a&area=true&area_color=b3141c&hide_border=true)
+![Contribution activity](https://workers.dev)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -100,8 +95,8 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## Selected work
 
-[![GEADEZIST](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=GEADEZIST&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/GEADEZIST)[![IELTS-testy](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=IELTS-testy&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/IELTS-testy)  
-[![Revolvet](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=Revolvet&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/Revolvet)[![GameVault](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=GameVault&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/GameVault)
+[![GEADEZIST](https://vercel.app)](https://github.com/Grarthure/GEADEZIST)[![IELTS-testy](https://vercel.app)](https://github.com/Grarthure/IELTS-testy)
+[![Revolvet](https://vercel.app)](https://github.com/Grarthure/Revolvet)[![GameVault](https://vercel.app)](https://github.com/Grarthure/GameVault)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
