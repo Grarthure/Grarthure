@@ -2,7 +2,19 @@
 
 **Front-End Developer · Interface Builder · Learning in Public**
 
-[Portfolio](https://YOUR-PORTFOLIO-URL) · [Repositories](https://github.com/Eshkhuvvatofff?tab=repositories) · [Telegram](https://t.me/YOUR_TELEGRAM)
+[Portfolio](https://Eshkhuvvatofff.vercel.app) · [Repositories](https://github.com/Grarthure?tab=repositories) · [Telegram](https://t.me/Eshkhuvvatofff)
+
+
+
+
+<p align="center">
+  <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="100%">
+</p>
+
+<p align="center">
+  <img src="./assets/singularity-telemetry-crimson.svg" alt="Mission telemetry" width="100%">
+</p>
+
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -51,6 +63,10 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 ![GitHub](https://img.shields.io/badge/GitHub-2a0609?style=for-the-badge&logo=github&logoColor=f1d9d9)
 
 <p align="center">
+  <img src="./assets/departures-timetable-crimson.svg" alt="Contribution timetable" width="100%">
+</p>
+
+<p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
 </p>
 
@@ -87,7 +103,10 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
 </p>
 
-## Connect
 
-[![Red spider lily](./assets/flora-bloom.png)](#)  
-[Portfolio](https://YOUR-PORTFOLIO-URL) · [Telegram](https://t.me/YOUR_TELEGRAM) · [Instagram](https://instagram.com/YOUR_INSTAGRAM) · [Steam](https://steamcommunity.com/id/YOUR_STEAM)
+
+<p align="center">
+  <a href="https://t.me/Eshkhuvvatofff" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/departures-final-crimson.svg" alt="Final call" width="100%">
+  </a>
+</p>
