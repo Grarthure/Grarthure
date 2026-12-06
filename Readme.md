@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="98.4%">
+  <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="98.3%">
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## GitHub activity
 
-[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Eshkhuvvatofff&show_icons=true&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9&icon_color=d3202c&ring_color=d3202c)](https://github.com/Eshkhuvvatofff)[![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Eshkhuvvatofff&layout=compact&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9)](https://github.com/Eshkhuvvatofff)
+[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Grarthure&show_icons=true&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9&icon_color=d3202c&ring_color=d3202c)](https://github.com/Grarthure)[![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Grarthure&layout=compact&hide_border=true&bg_color=0d0405&title_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
