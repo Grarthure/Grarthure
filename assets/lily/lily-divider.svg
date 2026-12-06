@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="28" viewBox="0 0 760 28" role="img" aria-label="Section Divider">
+  <defs>
+    <linearGradient id="divLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090203" stop-opacity="0" />
+      <stop offset="70%" stop-color="#450a0a" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="divRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#991b1b" stop-opacity="1" />
+      <stop offset="30%" stop-color="#450a0a" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#090203" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="30" y1="14" x2="345" y2="14" stroke="url(#divLeft)" stroke-width="1.2" />
+  <line x1="415" y1="14" x2="730" y2="14" stroke="url(#divRight)" stroke-width="1.2" />
+  <path d="M 380 14 C 373 7, 363 6, 357 11 C 364 12, 372 13, 380 14 Z" fill="#991b1b" />
+  <path d="M 380 14 C 387 7, 397 6, 403 11 C 396 12, 388 13, 380 14 Z" fill="#991b1b" />
+  <path d="M 380 14 C 376 6, 377 2, 380 1 C 383 2, 384 6, 380 14 Z" fill="#b91c1c" />
+  <path d="M 380 14 C 376 22, 377 26, 380 27 C 383 26, 384 22, 380 14 Z" fill="#7f1d1d" />
+  <circle cx="380" cy="14" r="2.2" fill="#dc2626" />
+</svg>

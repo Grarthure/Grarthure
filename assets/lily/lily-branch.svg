@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="230" viewBox="0 0 180 230" role="img" aria-label="Spider Lily Branch">
+  <defs>
+    <linearGradient id="branchPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#450a0a" />
+    </linearGradient>
+  </defs>
+  <path d="M 105 224 Q 112 155 88 92" fill="none" stroke="#5c0d14" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 103 175 Q 72 152 54 162 Q 76 168 101 180 Z" fill="#3b070c" />
+  <path d="M 99 145 Q 134 125 148 136 Q 126 141 98 150 Z" fill="#450a0a" />
+
+  <g transform="translate(88, 92) rotate(-18)">
+    <path d="M 0 0 C -18 -22, -46 -30, -60 -14 C -46 -12, -22 -7, 0 0 Z" fill="url(#branchPetal)" />
+    <path d="M 0 0 C -24 -12, -52 -6, -64 12 C -48 8, -24 4, 0 0 Z" fill="#7f1d1d" />
+    <path d="M 0 0 C -10 -30, -24 -54, -10 -68 C -8 -52, -3 -26, 0 0 Z" fill="url(#branchPetal)" />
+    <path d="M 0 0 C 10 -30, 24 -54, 10 -68 C 8 -52, 3 -26, 0 0 Z" fill="#991b1b" />
+    <path d="M 0 0 C 18 -22, 46 -30, 60 -14 C 46 -12, 22 -7, 0 0 Z" fill="url(#branchPetal)" />
+    <path d="M 0 0 C 24 -12, 52 -6, 64 12 C 48 8, 24 4, 0 0 Z" fill="#7f1d1d" />
+    <path d="M 0 -2 C -22 -34, -50 -48, -72 -40" fill="none" stroke="#b91c1c" stroke-width="1.2" />
+    <circle cx="-72" cy="-40" r="1.8" fill="#dc2626" />
+    <path d="M 0 -2 C -6 -40, -16 -70, -30 -80" fill="none" stroke="#b91c1c" stroke-width="1.2" />
+    <circle cx="-30" cy="-80" r="1.8" fill="#dc2626" />
+    <path d="M 0 -2 C 10 -42, 24 -68, 38 -78" fill="none" stroke="#b91c1c" stroke-width="1.2" />
+    <circle cx="38" cy="-78" r="1.8" fill="#dc2626" />
+    <path d="M 0 -2 C 26 -32, 54 -44, 76 -34" fill="none" stroke="#b91c1c" stroke-width="1.2" />
+    <circle cx="76" cy="-34" r="1.8" fill="#dc2626" />
+    <circle cx="0" cy="0" r="3.5" fill="#2d070b" />
+  </g>
+</svg>
