@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <img src="./assets/singularity-telemetry-crimson.svg" alt="Mission telemetry" width="100%">
+  <img src="./assets/singularity-telemetry-crimson.svg" alt="Mission telemetry" width="49%">
+  <img src="./assets/departures-timetable-crimson.svg" alt="Contribution timetable" width="49%">
 </p>
 
 
@@ -62,9 +63,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 ![Git](https://img.shields.io/badge/Git-8a0c14?style=for-the-badge&logo=git&logoColor=f1d9d9)
 ![GitHub](https://img.shields.io/badge/GitHub-2a0609?style=for-the-badge&logo=github&logoColor=f1d9d9)
 
-<p align="center">
-  <img src="./assets/departures-timetable-crimson.svg" alt="Contribution timetable" width="100%">
-</p>
+
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
