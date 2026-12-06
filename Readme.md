@@ -86,6 +86,10 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 </p>
 
 ## Coding activity
+[![Eshkhuvvatofff's WakaTime stats](https://github-stats-extended.vercel.app/api/wakatime?username=35ab7307-10a0-4fe9-b4a2-7fc08c1eb538)](https://wakatime.com/@35ab7307-10a0-4fe9-b4a2-7fc08c1eb538)
+
+
+[![Eshkhuvvatofff's GitHub stats](https://github-stats-extended.vercel.app/api?username=Grarthure)](https://github.com/stats-organization/github-stats-extended)
 
 ![Contribution activity](https://workers.dev)
 
@@ -94,6 +98,8 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 </p>
 
 ## Selected work
+
+[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=Grarthure&repo=Persona)](https://github.com/anuraghazra/type-trident)
 
 [![Persona](https://personaz.vercel.app/)](https://github.com/Grarthure/Persona)[![IELTS-testy](https://vercel.app)](https://github.com)
 [![Revolvet](https://vercel.app)](https://github.com)[![GameVault](https://vercel.app)](https://github.com)
