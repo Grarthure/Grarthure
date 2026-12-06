@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="100%">
+  <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="98.5%">
 </p>
 
 <p align="center">
