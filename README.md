@@ -5,6 +5,14 @@
 </picture>
 </p>
 
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/singularity-telemetry-dark.svg">
+  <img alt="Mission telemetry for Horizon I: 1 years on GitHub, 74 contributions in the last 12 months, 13 active days, longest streak 12 days, 3 stars, 41 followers." src="./assets/singularity-telemetry-light.svg" width="100%">
+</picture>
+</p>
+
 <p align="center"><b>Eshkhuvvatofff</b></p>
 
 
