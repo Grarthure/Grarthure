@@ -1,27 +1,102 @@
-<div align="center"> <img src="assets/header.svg" alt="GRARTHURE" width="100%" /> <br />
 
-Front-end developer  ·  React  ·  Next.js  ·  TypeScript
 
-Based in Uzbekistan. I build fast, responsive web interfaces<br /> with clean markup, typed code and a consistent visual language.
+|                                                    |     |
+| -------------------------------------------------- | --- |
+| ![Crimson spider lily](./assets/lily-top-left.gif) |     |
 
-<br />
+# GRARTHURE
 
-<a href="https://YOUR-PORTFOLIO-URL"><img src="https://img.shields.io/badge/Portfolio-0a0506?style=flat-square&logo=googlechrome&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Portfolio" /></a> <a href="https://t.me/YOUR-TELEGRAM"><img src="https://img.shields.io/badge/Telegram-0a0506?style=flat-square&logo=telegram&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Telegram" /></a> <a href="https://instagram.com/YOUR-INSTAGRAM"><img src="https://img.shields.io/badge/Instagram-0a0506?style=flat-square&logo=instagram&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Instagram" /></a> <a href="https://steamcommunity.com/id/YOUR-STEAM-ID"><img src="https://img.shields.io/badge/Steam-0a0506?style=flat-square&logo=steam&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Steam" /></a>
+**Frontend Developer**
 
-<br /><br />
+`Code · Create · Improve`
 
-<img src="assets/divider.svg" alt="" width="100%" />
-Technology
-<table> <tr> <td align="right"><sub><b>LANGUAGES</b></sub></td> <td align="left"> <img src="https://img.shields.io/badge/HTML5-0a0506?style=flat-square&logo=html5&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="HTML5" /> <img src="https://img.shields.io/badge/CSS3-0a0506?style=flat-square&logo=css3&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="CSS3" /> <img src="https://img.shields.io/badge/JavaScript-0a0506?style=flat-square&logo=javascript&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="JavaScript" /> <img src="https://img.shields.io/badge/TypeScript-0a0506?style=flat-square&logo=typescript&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="TypeScript" /> </td> </tr> <tr> <td align="right"><sub><b>FRAMEWORKS</b></sub></td> <td align="left"> <img src="https://img.shields.io/badge/React-0a0506?style=flat-square&logo=react&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="React" /> <img src="https://img.shields.io/badge/Next.js-0a0506?style=flat-square&logo=nextdotjs&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Next.js" /> <img src="https://img.shields.io/badge/Vite-0a0506?style=flat-square&logo=vite&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Vite" /> </td> </tr> <tr> <td align="right"><sub><b>STYLING</b></sub></td> <td align="left"> <img src="https://img.shields.io/badge/Tailwind_CSS-0a0506?style=flat-square&logo=tailwindcss&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/Sass-0a0506?style=flat-square&logo=sass&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Sass" /> <img src="https://img.shields.io/badge/Bootstrap-0a0506?style=flat-square&logo=bootstrap&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Bootstrap" /> </td> </tr> <tr> <td align="right"><sub><b>BACKEND</b></sub></td> <td align="left"> <img src="https://img.shields.io/badge/Firebase-0a0506?style=flat-square&logo=firebase&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Firebase" /> <img src="https://img.shields.io/badge/Supabase-0a0506?style=flat-square&logo=supabase&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Supabase" /> </td> </tr> <tr> <td align="right"><sub><b>TOOLING</b></sub></td> <td align="left"> <img src="https://img.shields.io/badge/Git-0a0506?style=flat-square&logo=git&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="Git" /> <img src="https://img.shields.io/badge/GitHub-0a0506?style=flat-square&logo=github&logoColor=b3202a&labelColor=0a0506&color=2a0d12" alt="GitHub" /> </td> </tr> </table> <br />
-Selected Work
+Building interfaces with purpose and attention to detail.
 
-<a href="https://github.com/Eshkhuvvatofff/geadezist"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=geadezist&bg_color=0a0506&border_color=2a0d12&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520" alt="GEADEZIST" width="48%" /></a> <a href="https://github.com/Eshkhuvvatofff/ielts-testy"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=ielts-testy&bg_color=0a0506&border_color=2a0d12&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520" alt="IELTS-testy" width="48%" /></a> <a href="https://github.com/Eshkhuvvatofff/revolvet"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=revolvet&bg_color=0a0506&border_color=2a0d12&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520" alt="Revolvet" width="48%" /></a> <a href="https://github.com/Eshkhuvvatofff/gamevault"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=gamevault&bg_color=0a0506&border_color=2a0d12&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520" alt="GameVault" width="48%" /></a>
+![Crimson spider lily](./assets/lily-top-right.gif)
 
-<br /> <img src="assets/divider.svg" alt="" width="100%" />
-GitHub
-<img src="https://github-readme-stats.vercel.app/api?username=Eshkhuvvatofff&show_icons=true&border_color=2a0d12&bg_color=0a0506&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520&ring_color=8b1a22&text_bold=false&count_private=true" alt="GitHub stats" height="170" /> <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Eshkhuvvatofff&layout=compact&border_color=2a0d12&bg_color=0a0506&title_color=b3202a&text_color=a8a2a2&langs_count=6" alt="Top languages" height="170" /> <img src="https://streak-stats.demolab.com?user=Eshkhuvvatofff&background=0A0506&border=2A0D12&stroke=2A0D12&ring=8B1A22&fire=B3202A&currStreakNum=C9C3C3&sideNums=C9C3C3&currStreakLabel=B3202A&sideLabels=A8A2A2&dates=6B6567" alt="Contribution streak" /> <img src="https://github-readme-activity-graph.vercel.app/graph?username=Eshkhuvvatofff&bg_color=0a0506&color=a8a2a2&line=8b1a22&point=c9c3c3&area=true&area_color=3a0a10&hide_border=true&title_color=b3202a" alt="Contribution graph" width="100%" /> <br />
-Contact
+![Falling red petals](./assets/petals.gif)
 
-<a href="https://YOUR-PORTFOLIO-URL">Portfolio</a>  ·  <a href="https://t.me/YOUR-TELEGRAM">Telegram</a>  ·  <a href="https://instagram.com/YOUR-INSTAGRAM">Instagram</a>  ·  <a href="https://steamcommunity.com/id/YOUR-STEAM-ID">Steam</a>
+![Profile Views](https://komarev.com/ghpvc/?username=Grarthure&style=flat-square&color=8b1e2d&label=PROFILE+VIEWS)
+![GitHub followers](https://img.shields.io/github/followers/Grarthure?style=flat-square&color=8b1e2d&label=FOLLOWERS)
 
-<br /> <img src="assets/footer.svg" alt="" width="100%" /> </div>
+
+
+---
+
+## About
+
+I'm ++~~a~~++ frontend developer focused on building modern, responsive, and interactive web experiences.
+
+- Currently improving my JavaScript and React skills.
+- Working with Next.js and modern frontend tools.
+- Exploring backend development and full-stack fundamentals.
+- Interested in clean architecture, UI/UX, and web technologies.
+
+## Tech Stack
+
+
+
+### Languages & Core
+
+![Languages](https://skillicons.dev/icons?i=html,css,js,ts&theme=dark)
+
+### Frameworks & Libraries
+
+![Frameworks](https://skillicons.dev/icons?i=react,nextjs,tailwind&theme=dark)
+
+### Tools & Technologies
+
+![Tools](https://skillicons.dev/icons?i=git,github,nodejs,mongodb&theme=dark)
+
+
+
+## GitHub Statistics
+
+
+
+![GitHub statistics](https://github-readme-stats.vercel.app/api?username=Grarthure&show_icons=true&hide_border=true&bg_color=0D080A&title_color=E04B5A&text_color=E6D8D9&icon_color=C43A4A&ring_color=9E2433)
+
+![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Grarthure&layout=compact&hide_border=true&bg_color=0D080A&title_color=E04B5A&text_color=E6D8D9&langs_count=8)
+
+  
+
+
+![GitHub streak](https://streak-stats.demolab.com?user=Grarthure&hide_border=true&background=0D080A&ring=9E2433&fire=E04B5A&currStreakLabel=E04B5A&sideLabels=E6D8D9&currStreakNum=E6D8D9&sideNums=E6D8D9&dates=8A777A)
+
+
+
+## Contribution Activity
+
+
+
+![Contribution graph](https://github-readme-activity-graph.vercel.app/graph?username=Grarthure&bg_color=0D080A&color=E6D8D9&line=9E2433&point=E04B5A&area=true&area_color=4B1016&hide_border=true&custom_title=Contribution%20Activity)
+
+
+
+## GitHub Trophies
+
+
+
+![GitHub trophies](https://github-profile-trophy.vercel.app/?username=Grarthure&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&column=6)
+
+
+
+## Connect
+
+
+
+![GitHub](https://img.shields.io/badge/GitHub-0D080A?style=for-the-badge&logo=github&logoColor=E6D8D9)
+![Steam](https://img.shields.io/badge/Steam-0D080A?style=for-the-badge&logo=steam&logoColor=E6D8D9)
+![daily.dev](https://img.shields.io/badge/daily.dev-0D080A?style=for-the-badge&logo=dailydotdev&logoColor=E04B5A)
+
+
+
+---
+
+
+
+|                                                       |                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| ![Crimson spider lily](./assets/lily-bottom-left.gif) | ![Crimson spider lily](./assets/lily-bottom-right.gif) |
+
+「 Through the dark, toward the next build. 」
