@@ -77,9 +77,6 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
 </p>
 
-## Pac-Man preview
-
-[![Pac-Man contribution graph](https://raw.githubusercontent.com/Eshkhuvvatofff/Eshkhuvvatofff/output/pacman-contribution-graph-dark.svg)](https://github.com/Eshkhuvvatofff)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -87,7 +84,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## Coding activity
 
-![Contribution activity](https://github-readme-activity-graph.vercel.app/graph?username=Eshkhuvvatofff&bg_color=0d0405&color=b9a9a9&line=d3202c&point=ff5a3a&area=true&area_color=b3141c&hide_border=true)
+![Contribution activity](https://github-readme-activity-graph.vercel.app/graph?username=Grarthure&bg_color=0d0405&color=b9a9a9&line=d3202c&point=ff5a3a&area=true&area_color=b3141c&hide_border=true)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -95,8 +92,8 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## Selected work
 
-[![GEADEZIST](https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=GEADEZIST&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Eshkhuvvatofff/GEADEZIST)[![IELTS-testy](https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=IELTS-testy&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Eshkhuvvatofff/IELTS-testy)  
-[![Revolvet](https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=Revolvet&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Eshkhuvvatofff/Revolvet)[![GameVault](https://github-readme-stats.vercel.app/api/pin/?username=Eshkhuvvatofff&repo=GameVault&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Eshkhuvvatofff/GameVault)
+[![GEADEZIST](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=GEADEZIST&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/GEADEZIST)[![IELTS-testy](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=IELTS-testy&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/IELTS-testy)  
+[![Revolvet](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=Revolvet&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/Revolvet)[![GameVault](https://github-readme-stats.vercel.app/api/pin/?username=Grarthure&repo=GameVault&hide_border=true&bg_color=0d0405&title_color=d3202c&icon_color=d3202c&text_color=b9a9a9)](https://github.com/Grarthure/GameVault)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
