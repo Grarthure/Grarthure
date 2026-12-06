@@ -16,15 +16,21 @@ I build interfaces for the web. My work starts with a layout and a feeling, then
 
 I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, and like backends that stay out of the way, like Firebase and Supabase. This profile is a quiet garden of projects, rebuilt one bloom at a time.
 
-[![Red spider lily](./assets/flora-left.png)](#)
+
 
 ### Current focus
+
+<a href="#">
+  <img src="./assets/flora-left.png" alt="Red spider lily" width="180" align="right" />
+</a>
 
 - Building **Persona**, an interest-based social platform
 - Redesigning my portfolio and resume
 - Preparing for my first freelance project
 - Sharpening animation and motion in the UI
 - Writing cleaner, more reusable components
+
+<br clear="all" />
 
   
 
