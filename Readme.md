@@ -1,12 +1,20 @@
-[![GRARTHURE](./assets/header.gif)](#)  
+<p align="center">
+  <img src="./assets/header.gif" alt="Departures board" width="98.3%">
+</p>
 
-**Front-End Developer · Interface Builder · Learning in Public**
+  <br />
+
+<p align="center">
+  <strong>Front-End Developer · Interface Builder · Learning in Public</strong>
+  <br />
+  <br />
+  <a href="https://wakatime.com/@35ab7307-10a0-4fe9-b4a2-7fc08c1eb538">
+    <img src="https://wakatime.com/badge/user/35ab7307-10a0-4fe9-b4a2-7fc08c1eb538.svg" alt="wakatime" />
+  </a>
+</p>
 
 
 
-
-
-[![wakatime](https://wakatime.com/badge/user/35ab7307-10a0-4fe9-b4a2-7fc08c1eb538.svg)](https://wakatime.com/@35ab7307-10a0-4fe9-b4a2-7fc08c1eb538)
 <p align="center">
   <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="98.3%">
 </p>
