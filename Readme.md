@@ -79,7 +79,7 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## GitHub activity
 
-[![GitHub stats](https://vercel.app)](https://github.com/Grarthure)[![Top languages](https://vercel.app)](https://github.com/Grarthure)
+[![GitHub stats](https://vercel.app)](https://github.com)[![Top languages](https://vercel.app)](https://github.com)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
@@ -95,8 +95,8 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 
 ## Selected work
 
-[![GEADEZIST](https://vercel.app)](https://github.com/Grarthure/GEADEZIST)[![IELTS-testy](https://vercel.app)](https://github.com/Grarthure/IELTS-testy)
-[![Revolvet](https://vercel.app)](https://github.com/Grarthure/Revolvet)[![GameVault](https://vercel.app)](https://github.com/Grarthure/GameVault)
+[![Persona](https://personaz.vercel.app/)](https://github.com/Grarthure/Persona)[![IELTS-testy](https://vercel.app)](https://github.com)
+[![Revolvet](https://vercel.app)](https://github.com)[![GameVault](https://vercel.app)](https://github.com)
 
 <p align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="400">
