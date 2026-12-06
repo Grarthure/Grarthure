@@ -2,11 +2,11 @@
 
 **Front-End Developer · Interface Builder · Learning in Public**
 
-[Portfolio](https://Eshkhuvvatofff.vercel.app) · [Repositories](https://github.com/Grarthure?tab=repositories) · [Telegram](https://t.me/Eshkhuvvatofff)
 
 
 
 
+[![wakatime](https://wakatime.com/badge/user/35ab7307-10a0-4fe9-b4a2-7fc08c1eb538.svg)](https://wakatime.com/@35ab7307-10a0-4fe9-b4a2-7fc08c1eb538)
 <p align="center">
   <img src="./assets/departures-board-crimson.svg" alt="Departures board" width="98.3%">
 </p>
@@ -100,9 +100,8 @@ I work with HTML, CSS, JavaScript and TypeScript, build with React and Next.js, 
 </p>
 
 
-
-<p align="center">
-  <a href="https://t.me/Eshkhuvvatofff" target="_blank" rel="noopener noreferrer">
+<p align="left">
+  <a href="https://t.me" target="_blank" rel="noopener noreferrer">
     <img src="./assets/departures-final-crimson.svg" alt="Final call" width="100%">
   </a>
 </p>
