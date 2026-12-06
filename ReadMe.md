@@ -1,112 +1,157 @@
 <div align="center">
-  <img src="./assets/header.svg" alt="GRARTHURE" width="780" />
+
+  <img src="./assets/lily-top-left.gif" width="150" align="left" alt="Spider Lily">
+  <img src="./assets/lily-top-right.gif" width="150" align="right" alt="Spider Lily">
+
   <br />
-  <p><strong>Front-end Developer · Interface Builder · Dark Fantasy Enthusiast</strong></p>
+
+  <h1>GRARTHURE</h1>
+
   <p>
-    <a href="https://YOUR-PORTFOLIO-URL">Portfolio</a>
-    ·
-    <a href="https://github.com/Eshkhuvvatofff?tab=repositories">Repositories</a>
-    ·
-    <a href="https://t.me/YOUR-TELEGRAM">Telegram</a>
+    <i>Frontend Developer · Building for the web</i>
   </p>
-</div>
 
-<br clear="all" />
+  <br />
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
-</div>
+  <a href="https://github.com/Grarthure">
+    <img src="https://img.shields.io/badge/GitHub-0d0d0d?style=flat-square&logo=github&logoColor=white" />
+  </a>
+  <a href="https://steamcommunity.com/profiles/76561199806386951/">
+    <img src="https://img.shields.io/badge/Steam-0d0d0d?style=flat-square&logo=steam&logoColor=white" />
+  </a>
+  <a href="https://app.daily.dev/eshkhuvvatofff">
+    <img src="https://img.shields.io/badge/daily.dev-0d0d0d?style=flat-square&logo=dailydotdev&logoColor=white" />
+  </a>
 
-## Hello, I'm Asliddin
-
-I build fast, responsive web interfaces from Uzbekistan. My work usually starts with a design problem, grows through small experiments in code, and ends as something clean enough to ship.
-
-I enjoy working with React, Next.js and TypeScript, shaping layouts with Tailwind and Sass, and wiring products to Firebase and Supabase. This profile is where the projects, practice and details live.
-
-<img src="./assets/lily-side.gif" alt="Spider lily" width="190" align="right" />
-
-### Current focus
-
-- Building polished, responsive interfaces with React and Next.js
-- Typed, maintainable front-end code with TypeScript
-- Full-stack products on Firebase and Supabase
-- Visual identity, motion and atmosphere in web design
-- Taking on freelance and collaboration work
-
-<br clear="all" />
-
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
-</div>
-
-## Technologies I use
-
-<div align="center">
-
-![HTML5](https://img.shields.io/badge/HTML5-8F1A24?style=for-the-badge&logo=html5&logoColor=F0E8E8)
-![CSS3](https://img.shields.io/badge/CSS3-7A1520?style=for-the-badge&logo=css3&logoColor=F0E8E8)
-![JavaScript](https://img.shields.io/badge/JavaScript-5C121B?style=for-the-badge&logo=javascript&logoColor=F0E8E8)
-![TypeScript](https://img.shields.io/badge/TypeScript-3A0F16?style=for-the-badge&logo=typescript&logoColor=F0E8E8)
-![React](https://img.shields.io/badge/React-8F1A24?style=for-the-badge&logo=react&logoColor=F0E8E8)
-![Next.js](https://img.shields.io/badge/Next.js-2A0D12?style=for-the-badge&logo=nextdotjs&logoColor=F0E8E8)
-![Vite](https://img.shields.io/badge/Vite-7A1520?style=for-the-badge&logo=vite&logoColor=F0E8E8)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-5C121B?style=for-the-badge&logo=tailwindcss&logoColor=F0E8E8)
-![Sass](https://img.shields.io/badge/Sass-3A0F16?style=for-the-badge&logo=sass&logoColor=F0E8E8)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-8F1A24?style=for-the-badge&logo=bootstrap&logoColor=F0E8E8)
-![Firebase](https://img.shields.io/badge/Firebase-7A1520?style=for-the-badge&logo=firebase&logoColor=F0E8E8)
-![Supabase](https://img.shields.io/badge/Supabase-2A0D12?style=for-the-badge&logo=supabase&logoColor=F0E8E8)
-![Git](https://img.shields.io/badge/Git-5C121B?style=for-the-badge&logo=git&logoColor=F0E8E8)
-![GitHub](https://img.shields.io/badge/GitHub-3A0F16?style=for-the-badge&logo=github&logoColor=F0E8E8)
-
-</div>
-
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
-</div>
-
-## GitHub activity
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Eshkhuvvatofff&show_icons=true&border_color=2a0d12&bg_color=0a0506&title_color=b3202a&text_color=a8a2a2&icon_color=7a1520&ring_color=8b1a22&text_bold=false&count_private=true" alt="GitHub stats" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Eshkhuvvatofff&layout=compact&border_color=2a0d12&bg_color=0a0506&title_color=b3202a&text_color=a8a2a2&langs_count=6" alt="Top languages" height="170" />
-</div>
-
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
-</div>
-
-## Coding activity
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=Eshkhuvvatofff&background=0A0506&border=2A0D12&stroke=2A0D12&ring=8B1A22&fire=B3202A&currStreakNum=C9C3C3&sideNums=C9C3C3&currStreakLabel=B3202A&sideLabels=A8A2A2&dates=6B6567" alt="Contribution streak" />
   <br /><br />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Eshkhuvvatofff&bg_color=0a0506&color=a8a2a2&line=8b1a22&point=c9c3c3&area=true&area_color=3a0a10&hide_border=true&title_color=b3202a" alt="Contribution graph" width="780" />
-</div>
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
-</div>
+  <img src="./assets/petals.gif" width="100%" height="25" alt="Falling petals">
 
-<h2 align="center">Profile views</h2>
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Eshkhuvvatofff&style=flat-square&color=8b1a22&labelColor=0a0506&label=VIEWS" alt="Profile views" />
 </div>
 
 <br />
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="Divider" width="780" />
+## About me
+
+<div align="right">
+  <img src="./assets/lily-bottom-right.gif" width="210" alt="Red Spider Lily">
 </div>
+
+I'm a frontend developer focused on building modern web applications and improving my engineering skills.
+
+- Currently working with **React, Next.js and JavaScript**
+- Learning more about **backend development**
+- Interested in **UI engineering, architecture and web technologies**
+- Always experimenting with new ideas and projects
+
+<br clear="all" />
+
+<img src="./assets/petals.gif" width="100%" height="20" alt="Divider">
+
+## Technologies
+
+<div align="center">
+
+  **Frontend**
+
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind" />
+
+  <br />
+
+  **Tools & Environment**
+
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,figma,nodejs,mongodb" />
+
+</div>
+
+<br />
+
+<img src="./assets/petals.gif" width="100%" height="20" alt="Divider">
+
+## GitHub activity
+
+<div align="center">
+
+  <img
+    height="165"
+    src="https://github-readme-stats.vercel.app/api?username=Grarthure&show_icons=true&hide_border=true&bg_color=0d0d0d&title_color=cc3333&icon_color=cc3333&text_color=c9c9c9&ring_color=8b0000"
+    alt="GitHub statistics"
+  />
+
+  <img
+    height="165"
+    src="https://github-readme-stats.vercel.app/api/top-langs/?username=Grarthure&layout=compact&hide_border=true&bg_color=0d0d0d&title_color=cc3333&text_color=c9c9c9"
+    alt="Most used languages"
+  />
+
+  <br /><br />
+
+  <img
+    width="95%"
+    src="https://streak-stats.demolab.com?user=Grarthure&hide_border=true&background=0D0D0D&ring=8B0000&fire=CC3333&currStreakLabel=CC3333&sideLabels=C9C9C9&currStreakNum=C9C9C9&sideNums=C9C9C9&dates=777777"
+    alt="GitHub streak"
+  />
+
+</div>
+
+<br />
+
+<img src="./assets/petals.gif" width="100%" height="20" alt="Divider">
+
+## Contribution graph
+
+<div align="center">
+
+  <img
+    src="https://raw.githubusercontent.com/Grarthure/Grarthure/output/pacman-contribution-graph.svg"
+    width="100%"
+    alt="Pac-Man contribution graph"
+  />
+
+</div>
+
+<br />
+
+<img src="./assets/petals.gif" width="100%" height="20" alt="Divider">
+
+## Profile views
+
+<div align="center">
+
+  <img
+    src="https://count.getloli.com/@Grarthure?name=Grarthure&theme=booru-lewd&padding=7&offset=0&align=center&scale=1&pixelated=1&darkmode=auto"
+    alt="Profile views"
+  />
+
+</div>
+
+<br />
+
+<img src="./assets/petals.gif" width="100%" height="20" alt="Divider">
 
 ## Connect
 
 <div align="center">
-  <img src="./assets/lily-bloom.gif" alt="Spider lily" width="150" />
-  <br />
-  <a href="https://YOUR-PORTFOLIO-URL">Portfolio</a> ·
-  <a href="https://t.me/YOUR-TELEGRAM">Telegram</a> ·
-  <a href="https://instagram.com/YOUR-INSTAGRAM">Instagram</a> ·
-  <a href="https://steamcommunity.com/id/YOUR-STEAM-ID">Steam</a>
+
+  <a href="https://github.com/Grarthure">
+    <img src="https://img.shields.io/badge/GitHub-0d0d0d?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+
+  <a href="https://steamcommunity.com/profiles/76561199806386951/">
+    <img src="https://img.shields.io/badge/Steam-0d0d0d?style=for-the-badge&logo=steam&logoColor=white" />
+  </a>
+
+  <a href="https://app.daily.dev/eshkhuvvatofff">
+    <img src="https://img.shields.io/badge/daily.dev-0d0d0d?style=for-the-badge&logo=dailydotdev&logoColor=white" />
+  </a>
+
   <br /><br />
-  <img src="./assets/footer.svg" alt="" width="780" />
+
+  <img src="./assets/lily-bottom-left.gif" width="160" alt="Spider Lily">
+  <img src="./assets/lily-bottom-right.gif" width="160" alt="Spider Lily">
+
+  <br />
+
+  <sub><i>Built with patience. Refined through practice.</i></sub>
+
 </div>
