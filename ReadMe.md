@@ -1,10 +1,7 @@
 
+![Crimson spider lily](./assets/lily-top-left.gif) ![Crimson spider lily](./assets/lily-top-right.gif)
 
-|                                                    |     |
-| -------------------------------------------------- | --- |
-| ![Crimson spider lily](./assets/lily-top-left.gif) |     |
 
-# GRARTHURE
 
 **Frontend Developer**
 
@@ -12,7 +9,6 @@
 
 Building interfaces with purpose and attention to detail.
 
-![Crimson spider lily](./assets/lily-top-right.gif)
 
 ![Falling red petals](./assets/petals.gif)
 
