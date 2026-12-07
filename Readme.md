@@ -24,7 +24,7 @@
 </div>
 
 <a href="#">
-  <img src="./assets/flora-live.webp" alt="Red spider lily" width="190" align="right" />
+  <img src="./assets/flora-livel.webp" alt="Red spider lily" width="190" align="right" />
 </a>
 
 **Frontend Developer** focused on building modern web applications using React, Next.js, JavaScript, TypeScript, Tailwind CSS, and other modern web technologies.
