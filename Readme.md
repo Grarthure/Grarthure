@@ -20,7 +20,7 @@
 </div>
 
 <div align="center">
-  <img src="./assets/about-title.svg" alt="About" width="760" />
+  <img src="./assets/about-title.svg" alt="About" width="1060" />
 </div>
 
 <a href="#">
