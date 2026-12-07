@@ -16,7 +16,7 @@
 <br clear="all" />
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 <div align="center">
@@ -40,7 +40,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 ## Technologies I use
@@ -65,7 +65,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 ## GitHub record
@@ -77,7 +77,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 ## Coding activity
@@ -89,7 +89,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 ## Selected work
@@ -99,7 +99,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 <!--PROJECTS:END-->
 
 <div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="760" />
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
 </div>
 
 ## Connect
