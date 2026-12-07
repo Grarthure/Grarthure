@@ -106,7 +106,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 
 <div align="center">
   <a href="#">
-    <img src="./assets/flora-live.webp" alt="Red spider lily" width="150" />
+    <img src="./assets/flora-crown.webp" alt="Red spider lily" width="150" />
   </a>
   <br />
   <a href="https://YOUR-PORTFOLIO-URL">Portfolio</a> ·
