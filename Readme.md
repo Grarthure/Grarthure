@@ -5,11 +5,11 @@
   <br />
   <p><strong>Front-End Developer · Interface Builder · Learning in Public</strong></p>
   <p>
-    <a href="https://YOUR-PORTFOLIO-URL">Portfolio</a>
+    <a href="https://eshkhuvvatofff.vercel.app/">Portfolio</a>
     ·
     <a href="https://github.com/Grarthure?tab=repositories">Repositories</a>
     ·
-    <a href="https://t.me/YOUR_TELEGRAM">Telegram</a>
+    <a href="https://t.me/Eshkhuvvatofff">Telegram</a>
   </p>
 </div>
 
@@ -109,8 +109,8 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
     <img src="./assets/flora-crown.webp" alt="Red spider lily" width="150" />
   </a>
   <br />
-  <a href="https://YOUR-PORTFOLIO-URL">Portfolio</a> ·
-  <a href="https://t.me/YOUR_TELEGRAM">Telegram</a> ·
-  <a href="https://instagram.com/YOUR_INSTAGRAM">Instagram</a> ·
-  <a href="https://steamcommunity.com/id/YOUR_STEAM">Steam</a>
+  <a href="https://eshkhuvvatofff.vercel.app/">Portfolio</a> ·
+  <a href="https://t.me/Eshkhuvvatofff">Telegram</a> ·
+  <a href="https://instagram.com/Eshkhuvvatofff">Instagram</a> ·
+  <a href="https://steamcommunity.com/id/Eshkhuvvatofff">Steam</a>
 </div>
