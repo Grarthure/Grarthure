@@ -24,12 +24,12 @@
 </div>
 
 <a href="#">
-  <img src="./assets/flora-livel.webp" alt="Red spider lily" width="190" align="right" />
+  <img src="./assets/lily-garden.svg" alt="Red spider lily" width="190" align="right" />
 </a>
 
 **Frontend Developer** focused on building modern web applications using React, Next.js, JavaScript, TypeScript, Tailwind CSS, and other modern web technologies.
 
-Founder of **Persona**, an interest-based social platform currently in development, where I lead frontend architecture, interface development, and product implementation.
+Founder of **Persona**, an intzerest-based social platform currently in development, where I lead frontend architecture, interface development, and product implementation.
 
 Focused on scalable frontend architecture, reusable component systems, web performance, accessibility, and thoughtful UI/UX engineering.
 
