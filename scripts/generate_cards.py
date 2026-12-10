@@ -6,11 +6,12 @@ Live:     GH_TOKEN=... python3 scripts/generate_cards.py --login YOUR_LOGIN
 Preview:  python3 scripts/generate_cards.py --sample
 
 Projects card (time per project):
-  WAKATIME_API_KEY=...  -> hours per project from WakaTime (WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year)
-  no key                -> falls back to commits per public repository (last year)
+  WAKATIME_USER=...     -> hours from WakaTime's public profile (username or user id; needs "Display languages publicly").
+                           Shows projects if WakaTime makes them public, otherwise languages. WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year
+  no user               -> falls back to commits per public repository (last year)
   SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
 """
-import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request, urllib.error
+import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request, urllib.error, urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
@@ -51,9 +52,9 @@ def fetch(login, token):
         repos=[dict(name=r["name"], description=r["description"] or "", stars=r["stargazerCount"], forks=r["forkCount"], pushed=r["pushedAt"][:10],
                     url=r["url"], lang=(r["primaryLanguage"] or {}).get("name", ""), fork=r["isFork"], archived=r["isArchived"]) for r in repos])
     res["time"] = None
-    key = os.environ.get("WAKATIME_API_KEY", "").strip()
-    if key:
-        try: res["time"] = fetch_wakatime(key)
+    waka_user = os.environ.get("WAKATIME_USER", "").strip().lstrip("@")
+    if waka_user:
+        try: res["time"] = fetch_wakatime(waka_user)
         except urllib.error.HTTPError as e:  # print the body so a 403 shows whether it's the key or Cloudflare
             print("WakaTime unavailable:", e, "|", e.read()[:400].decode("utf-8", "replace"))
         except Exception as e: print("WakaTime unavailable, using GitHub commits instead:", e)
@@ -66,16 +67,18 @@ def fmt_secs(sec):
     return " ".join(x for x in (f"{h} hr{'s' if h != 1 else ''}" if h else "", f"{m} min{'s' if m != 1 else ''}" if m or not h else "") if x)
 
 def parse_wakatime(js, limit=5):
-    rows = [p for p in (js.get("data") or {}).get("projects") or [] if p.get("total_seconds", 0) > 0 and p.get("name")]
-    items = [dict(name=p["name"], text=p.get("text") or fmt_secs(p["total_seconds"]), percent=float(p.get("percent") or 0), seconds=p["total_seconds"]) for p in rows[:limit]]
-    return dict(source="WakaTime", span=WAKA_RANGE.replace("_", " "), items=items) if items else None
+    data = js.get("data") or {}
+    for field, title in (("projects", "Projects"), ("languages", "Languages")):  # public profiles usually expose languages only
+        rows = [p for p in data.get(field) or [] if p.get("total_seconds", 0) > 0 and p.get("name")]
+        items = [dict(name=p["name"], text=p.get("text") or fmt_secs(p["total_seconds"]), percent=float(p.get("percent") or 0), seconds=p["total_seconds"]) for p in rows[:limit]]
+        if items: return dict(source="WakaTime", title=title, span=WAKA_RANGE.replace("_", " "), items=items)
+    return None
 
-def fetch_wakatime(key):
-    token = base64.b64encode(f"{key}:".encode()).decode()
+def fetch_wakatime(user):
+    # WakaTime no longer accepts secret API keys outside editor plugins, so read the public profile instead
     req = urllib.request.Request(
-        f"https://wakatime.com/api/v1/users/current/stats/{WAKA_RANGE}",
+        f"https://wakatime.com/api/v1/users/{urllib.parse.quote(user)}/stats/{WAKA_RANGE}",
         headers={
-            "Authorization": f"Basic {token}",
             "User-Agent": "Mozilla/5.0",
             "Accept": "application/json",
         },
@@ -239,7 +242,7 @@ def card_time(d, W=376):
     t = d["time"]; items = t["items"]; H = time_height(d)
     span = {"last year": "1 year"}.get(t["span"], t["span"].replace("last ", ""))
     right = f"{span} · preview" if d["preview"] else f'{span} · {"commits" if "commits" in t["source"] else t["source"]}'
-    s = frame(W, H, "Projects", right)
+    s = frame(W, H, t.get("title", "Projects"), right)
     s += f'<defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#8a0c18"/><stop offset="1" stop-color="{EMBER}"/></linearGradient></defs>'
     BX, BW = 34, W - 68
     for i, it in enumerate(items):
