@@ -24,7 +24,7 @@
 </div>
 
 <a href="#">
-  <img src="./assets/lily-garden.webp" alt="Red spider lilies" width="300" align="right" />
+  <img src="./assets/lily-garden.webp" alt="Red spider lilies" width="390" align="right" />
 </a>
 
 **Frontend Developer** focused on building modern web applications using React, Next.js, JavaScript, TypeScript, Tailwind CSS, and other modern web technologies.
@@ -32,8 +32,6 @@
 Founder of **Persona**, an interest-based social platform currently in development, where I lead frontend architecture, interface development, and product implementation.
 
 Focused on scalable frontend architecture, reusable component systems, web performance, accessibility, and thoughtful UI/UX engineering.
-
-<br clear="all" />
 
 <div align="center">
   <img src="./assets/focus.svg" alt="Current focus: developing Persona, an interest-based social platform; expanding my skills toward full-stack development; refining my portfolio and professional presence; preparing to take on my first freelance project; exploring advanced UI animation and motion design; improving component architecture, reusability, and code quality" width="760" />
