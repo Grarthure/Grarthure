@@ -69,14 +69,24 @@ def parse_wakatime(js, limit=5):
     return dict(source="WakaTime", span=WAKA_RANGE.replace("_", " "), items=items) if items else None
 
 def fetch_wakatime(key):
-    req = urllib.request.Request(f"https://wakatime.com/api/v1/users/current/stats/{WAKA_RANGE}",
-        headers={"Authorization": "Basic " + base64.b64encode(key.encode()).decode(), "User-Agent": "profile-cards"})
-    for _ in range(5):  # WakaTime answers 202 while it is still computing the stats
-        with urllib.request.urlopen(req, timeout=40) as r: status, js = r.status, json.load(r)
+    token = base64.b64encode(f"{key}:".encode()).decode()
+    req = urllib.request.Request(
+        f"https://wakatime.com{WAKA_RANGE}",
+        headers={
+            "Authorization": f"Basic {token}",
+            "User-Agent": "Mozilla/5.0",
+            "Accept": "application/json",
+        },
+    )
+    for _ in range(5):
+        with urllib.request.urlopen(req, timeout=40) as r:
+            status, js = r.status, json.load(r)
         out = parse_wakatime(js) if status == 200 else None
-        if out: return out
+        if out:
+            return out
         time.sleep(6)
     return None
+
 
 def github_time(cbr, limit=5):
     rows = sorted(((x["repository"]["name"], x["contributions"]["totalCount"]) for x in cbr if not x["repository"]["isPrivate"]), key=lambda t: -t[1])[:limit]
