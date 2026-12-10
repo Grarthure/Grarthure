@@ -10,7 +10,7 @@ Projects card (time per project):
   no key                -> falls back to commits per public repository (last year)
   SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
 """
-import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request
+import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request, urllib.error
 from collections import defaultdict
 from pathlib import Path
 
@@ -54,6 +54,8 @@ def fetch(login, token):
     key = os.environ.get("WAKATIME_API_KEY", "").strip()
     if key:
         try: res["time"] = fetch_wakatime(key)
+        except urllib.error.HTTPError as e:  # print the body so a 403 shows whether it's the key or Cloudflare
+            print("WakaTime unavailable:", e, "|", e.read()[:400].decode("utf-8", "replace"))
         except Exception as e: print("WakaTime unavailable, using GitHub commits instead:", e)
     if not res["time"]:
         res["time"] = github_time(u["contributionsCollection"]["commitContributionsByRepository"])
@@ -71,7 +73,7 @@ def parse_wakatime(js, limit=5):
 def fetch_wakatime(key):
     token = base64.b64encode(f"{key}:".encode()).decode()
     req = urllib.request.Request(
-        f"https://wakatime.com{WAKA_RANGE}",
+        f"https://wakatime.com/api/v1/users/current/stats/{WAKA_RANGE}",
         headers={
             "Authorization": f"Basic {token}",
             "User-Agent": "Mozilla/5.0",
