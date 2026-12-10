@@ -203,8 +203,8 @@ def main():
     for n, c in files.items(): (OUT / n).write_text(c, encoding="utf-8")
     cells = "".join(f'<td align="center"><a href="{esc(r["url"])}"><img src="./assets/generated/project-{i}.svg" width="372" alt="{esc(r["name"])}"/></a></td>' + ("</tr><tr>" if i % 2 == 0 and i < len(picks) else "") for i, r in enumerate(picks, 1))
     block = f'<!--PROJECTS:START-->\n<table align="center"><tr>{cells}</tr></table>\n<!--PROJECTS:END-->'
-    rd = ROOT / "README.md"
-    if rd.exists():
+    rd = next((p for p in (ROOT / "README.md", ROOT / "Readme.md", ROOT / "readme.md") if p.exists()), None)
+    if rd:
         t = rd.read_text(encoding="utf-8")
         t2 = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda m: block, t, flags=re.S)
         if t2 != t: rd.write_text(t2, encoding="utf-8")
