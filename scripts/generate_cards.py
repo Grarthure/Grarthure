@@ -4,8 +4,13 @@ project cards) from GitHub data and refreshes the project block in README.md.
 
 Live:     GH_TOKEN=... python3 scripts/generate_cards.py --login YOUR_LOGIN
 Preview:  python3 scripts/generate_cards.py --sample
+
+Projects card (time per project):
+  WAKATIME_API_KEY=...  -> hours per project from WakaTime (WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year)
+  no key                -> falls back to commits per public repository (last year)
+  SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
 """
-import argparse, datetime as dt, html, json, math, os, random, re, textwrap, urllib.request
+import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,13 +22,15 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 LANG_COLORS = ["#d3202c", "#ff5a3a", "#9d1220", "#ff8f5a", "#6e0c18", "#c9784f", "#4a0810", "#8a7476"]
 HEAT = ["#1b0709", "#4a0810", "#8a0c18", "#d3202c", "#ff6a3d"]
 esc = lambda s: html.escape(str(s), quote=True)
+SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "True").strip().lower() not in ("false", "0", "no", "off")
+WAKA_RANGE = os.environ.get("WAKATIME_RANGE", "last_7_days")
 
 # ---------------------------------------------------------------- data
 GQL = """query($login:String!){user(login:$login){name followers{totalCount}
  repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount nodes{name description stargazerCount forkCount pushedAt url isFork isArchived
   primaryLanguage{name color} languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
  pullRequests{totalCount} issues{totalCount}
- contributionsCollection{totalCommitContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+ contributionsCollection{totalCommitContributions commitContributionsByRepository(maxRepositories:10){repository{name isPrivate} contributions{totalCount}} contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
 
 def fetch(login, token):
     req = urllib.request.Request("https://api.github.com/graphql",
@@ -37,12 +44,45 @@ def fetch(login, token):
         for e in r["languages"]["edges"]: langs[e["node"]["name"]] += e["size"]
     cal = [(d["date"], d["contributionCount"]) for w in u["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     own = [r for r in repos if not r["isFork"]]
-    return dict(login=login, name=u["name"] or login, followers=u["followers"]["totalCount"],
+    res = dict(login=login, name=u["name"] or login, followers=u["followers"]["totalCount"],
         repo_count=u["repositories"]["totalCount"], stars=sum(r["stargazerCount"] for r in own),
         commits=u["contributionsCollection"]["totalCommitContributions"], prs=u["pullRequests"]["totalCount"], issues=u["issues"]["totalCount"],
         languages=dict(langs), calendar=cal, preview=False,
         repos=[dict(name=r["name"], description=r["description"] or "", stars=r["stargazerCount"], forks=r["forkCount"], pushed=r["pushedAt"][:10],
                     url=r["url"], lang=(r["primaryLanguage"] or {}).get("name", ""), fork=r["isFork"], archived=r["isArchived"]) for r in repos])
+    res["time"] = None
+    key = os.environ.get("WAKATIME_API_KEY", "").strip()
+    if key:
+        try: res["time"] = fetch_wakatime(key)
+        except Exception as e: print("WakaTime unavailable, using GitHub commits instead:", e)
+    if not res["time"]:
+        res["time"] = github_time(u["contributionsCollection"]["commitContributionsByRepository"])
+    return res
+
+def fmt_secs(sec):
+    h, m = int(sec // 3600), int(sec % 3600 // 60)
+    return " ".join(x for x in (f"{h} hr{'s' if h != 1 else ''}" if h else "", f"{m} min{'s' if m != 1 else ''}" if m or not h else "") if x)
+
+def parse_wakatime(js, limit=5):
+    rows = [p for p in (js.get("data") or {}).get("projects") or [] if p.get("total_seconds", 0) > 0 and p.get("name")]
+    items = [dict(name=p["name"], text=p.get("text") or fmt_secs(p["total_seconds"]), percent=float(p.get("percent") or 0), seconds=p["total_seconds"]) for p in rows[:limit]]
+    return dict(source="WakaTime", span=WAKA_RANGE.replace("_", " "), items=items) if items else None
+
+def fetch_wakatime(key):
+    req = urllib.request.Request(f"https://wakatime.com/api/v1/users/current/stats/{WAKA_RANGE}",
+        headers={"Authorization": "Basic " + base64.b64encode(key.encode()).decode(), "User-Agent": "profile-cards"})
+    for _ in range(5):  # WakaTime answers 202 while it is still computing the stats
+        with urllib.request.urlopen(req, timeout=40) as r: status, js = r.status, json.load(r)
+        out = parse_wakatime(js) if status == 200 else None
+        if out: return out
+        time.sleep(6)
+    return None
+
+def github_time(cbr, limit=5):
+    rows = sorted(((x["repository"]["name"], x["contributions"]["totalCount"]) for x in cbr if not x["repository"]["isPrivate"]), key=lambda t: -t[1])[:limit]
+    tot = sum(c for _, c in rows) or 1
+    items = [dict(name=n, text=f"{c} commit{'s' if c != 1 else ''}", percent=100 * c / tot, seconds=c) for n, c in rows if c]
+    return dict(source="GitHub commits", span="last year", items=items) if items else None
 
 def sample(login):
     """Preview data (rough numbers from the profile page) used until the first live run."""
@@ -54,6 +94,7 @@ def sample(login):
         cal.append((d.isoformat(), c))
     return dict(login=login, name="Eshkhuvvatofff", followers=41, repo_count=6, stars=3, commits=82, prs=1, issues=1, preview=True,
         languages={"JavaScript": 580, "CSS": 220, "HTML": 150, "TypeScript": 50}, calendar=cal,
+        time=dict(source="WakaTime", span="last 7 days", items=[dict(name="Persona", text="9 hrs 41 mins", percent=52.4, seconds=34860), dict(name="Airplane-patrol-game", text="3 hrs 12 mins", percent=17.3, seconds=11520), dict(name="portfolio", text="2 hrs 28 mins", percent=13.4, seconds=8880), dict(name="Grarthure", text="1 hr 5 mins", percent=5.9, seconds=3900), dict(name="IELTS-testy", text="38 mins", percent=3.4, seconds=2280)]),
         repos=[dict(name="Persona", description="Persona is a social platform where you can showcase your interests, favorite music, films, games, hobbies, and personality, and discover people with similar tastes.", stars=3, forks=0, pushed="2026-12-06", url=f"https://github.com/{login}/Persona", lang="JavaScript", fork=False, archived=False),
                dict(name="Airplane-patrol-game", description="A browser airplane patrol game built with JavaScript.", stars=0, forks=0, pushed="2026-12-05", url=f"https://github.com/{login}/Airplane-patrol-game", lang="JavaScript", fork=False, archived=False)])
 
@@ -174,6 +215,20 @@ def card_activity(d):
         if m != last and i < ncol - 2: s += f'<text x="{pts[i][0]:.1f}" y="196" font-family="{SERIF}" font-size="9" letter-spacing="1" fill="{MUTED}">{wd0[i].strftime("%b").upper()}</text>'; last = m
     return s + "</svg>"
 
+def card_time(d):
+    t = d["time"]; items = t["items"]
+    s = frame(760, 64 + 34 * len(items) + 14, "Projects", f'@{d["login"]} · {t["span"]} · {t["source"]}' + (" · preview data" if d["preview"] else ""))
+    s += f'<defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#8a0c18"/><stop offset="1" stop-color="{EMBER}"/></linearGradient></defs>'
+    BX, BW = 372, 280
+    for i, it in enumerate(items):
+        y = 82 + i * 34; w = max(6, BW * min(it["percent"], 100) / 100); name = it["name"] if len(it["name"]) <= 24 else it["name"][:22] + "…"
+        s += (f'<text x="34" y="{y+4}" font-family="{SERIF}" font-size="13.5" fill="{INK}">{esc(name)}</text>'
+              f'<text x="230" y="{y+4}" font-family="{MONO}" font-size="12" fill="{MUTED}">{esc(it["text"])}</text>'
+              f'<rect x="{BX}" y="{y-6}" width="{BW}" height="12" rx="6" fill="#150608" stroke="#2a0a0e"/>'
+              f'<rect x="{BX}" y="{y-6}" width="{w:.1f}" height="12" rx="6" fill="url(#tb)"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" begin="{i*.12:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect>'
+              f'<text x="726" y="{y+4}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{INK}">{it["percent"]:.2f}%</text>')
+    return s + "</svg>"
+
 def card_project(r, d):
     s = frame(372, 150, r["name"], "")
     s = s.replace(f'<text x="62" y="38" font-family="{SERIF}" font-size="13" letter-spacing="4" fill="{INK}">{esc(r["name"].upper())}</text>',
@@ -190,12 +245,15 @@ def card_project(r, d):
 
 # ---------------------------------------------------------------- main
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--login"); ap.add_argument("--sample", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--login"); ap.add_argument("--sample", action="store_true"); ap.add_argument("--no-projects", action="store_true"); a = ap.parse_args()
     login = a.login or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Grarthure"
     d = sample(login) if a.sample else fetch(login, os.environ["GH_TOKEN"])
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("project-*.svg"): f.unlink()
     files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d), "activity.svg": card_activity(d)}
+    show_time = bool(SHOW_PROJECTS and not a.no_projects and d.get("time") and d["time"]["items"])
+    if show_time: files["projects-time.svg"] = card_time(d)
+    elif (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
     picks = [r for r in d["repos"] if not r["fork"] and not r["archived"] and r["name"].lower() != login.lower()]
     picks = sorted(picks, key=lambda r: (-r["stars"], r["pushed"]), reverse=False)
     picks = sorted(picks, key=lambda r: (r["stars"], r["pushed"]), reverse=True)[:4]
@@ -207,6 +265,8 @@ def main():
     if rd:
         t = rd.read_text(encoding="utf-8")
         t2 = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda m: block, t, flags=re.S)
+        img = '<img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="760" />' if show_time else ""
+        t2 = re.sub(r"<!--TIMEPROJ:START-->.*?<!--TIMEPROJ:END-->", lambda m: f"<!--TIMEPROJ:START-->{img}<!--TIMEPROJ:END-->", t2, flags=re.S)
         if t2 != t: rd.write_text(t2, encoding="utf-8")
     print("wrote", ", ".join(files))
 
