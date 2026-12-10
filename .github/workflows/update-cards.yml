@@ -29,7 +29,7 @@ jobs:
         env:
           # Optional: add a PROFILE_TOKEN secret (classic PAT, scope read:user) to count private contributions
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
-          WAKATIME_USER: ${{ vars.WAKATIME_USER }}   # optional: WakaTime username or user id (repo variable)
+          WAKATIME_USER: ${{ vars.WAKATIME_USER || '35ab7307-10a0-4fe9-b4a2-7fc08c1eb538' }}   # optional: WakaTime username or user id (repo variable)
           SHOW_PROJECTS: ${{ vars.SHOW_PROJECTS || 'True' }}  # set repo variable to False to hide the card
         run: python scripts/generate_cards.py --login "${{ github.repository_owner }}"
 
