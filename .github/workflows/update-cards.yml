@@ -30,7 +30,8 @@ jobs:
           # Optional: add a PROFILE_TOKEN secret (classic PAT, scope read:user) to count private contributions
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}   # optional: hours per project
-          SHOW_PROJECTS: ${{ vars.SHOW_PROJECTS || 'True' }}  # set repo variable to False to hide the card
+          SHOW_PROJECTS: ${{ vars.SHOW_PROJECTS || 'False' }}  # repo variable True -> Projects card (needs Activity pair)
+          SHOW_ACTIVITY: ${{ vars.SHOW_ACTIVITY || 'False' }}  # repo variable True -> weekly Activity card
         run: python scripts/generate_cards.py --login "${{ github.repository_owner }}"
 
       - name: Commit if anything changed

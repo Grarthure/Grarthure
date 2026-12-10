@@ -8,7 +8,8 @@ Preview:  python3 scripts/generate_cards.py --sample
 Projects card (time per project):
   WAKATIME_API_KEY=...  -> hours per project from WakaTime (WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year)
   no key                -> falls back to commits per public repository (last year)
-  SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
+  SHOW_PROJECTS=True    -> shows the card next to the weekly Activity card (off by default)
+  SHOW_ACTIVITY=True    -> shows the weekly Activity card on its own (off by default)
 """
 import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request
 from collections import defaultdict
@@ -22,7 +23,8 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 LANG_COLORS = ["#d3202c", "#ff5a3a", "#9d1220", "#ff8f5a", "#6e0c18", "#c9784f", "#4a0810", "#8a7476"]
 HEAT = ["#1b0709", "#4a0810", "#8a0c18", "#d3202c", "#ff6a3d"]
 esc = lambda s: html.escape(str(s), quote=True)
-SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "True").strip().lower() not in ("false", "0", "no", "off")
+SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
+SHOW_ACTIVITY = os.environ.get("SHOW_ACTIVITY", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
 WAKA_RANGE = os.environ.get("WAKATIME_RANGE", "last_7_days")
 
 # ---------------------------------------------------------------- data
@@ -196,37 +198,46 @@ def smooth(pts):
         p += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
     return p
 
-def card_activity(d):
+def card_activity(d, W=760, H=214):
     cells, ncol = grid(d["calendar"]); wk = defaultdict(int); wd0 = {}
     for col, wd, day, c in cells: wk[col] += c; wd0.setdefault(col, day)
     vals = [wk[i] for i in range(ncol)]; mx = max(vals) or 1; best = vals.index(max(vals))
-    X0, X1, Y0, Y1 = 50, 732, 70, 176; pts = [(X0 + (X1 - X0) * i / max(ncol - 1, 1), Y1 - (Y1 - Y0) * v / mx) for i, v in enumerate(vals)]
+    X0, X1, Y0, Y1 = (44 if W < 500 else 50), W - 28, 70, H - 38; pts = [(X0 + (X1 - X0) * i / max(ncol - 1, 1), Y1 - (Y1 - Y0) * v / mx) for i, v in enumerate(vals)]
     line = smooth(pts); area = line + f" L{X1},{Y1} L{X0},{Y1} Z"
-    s = frame(760, 214, f"Weekly activity · avg {sum(vals)/max(ncol,1):.1f} / week", stamp(d))
+    avg = sum(vals) / max(ncol, 1)
+    if W < 500: title, right = "Activity", f"avg {avg:.1f}/wk" + (" · preview" if d["preview"] else "")
+    else: title, right = f"Weekly activity · avg {avg:.1f} / week", stamp(d)
+    s = frame(W, H, title, right)
     s += (f'<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CRIMSON}" stop-opacity=".55"/><stop offset="1" stop-color="{CRIMSON}" stop-opacity="0"/></linearGradient></defs>')
     for g in range(4):
         y = Y0 + (Y1 - Y0) * g / 3; s += f'<line x1="{X0}" x2="{X1}" y1="{y:.1f}" y2="{y:.1f}" stroke="#2a0a0e" stroke-dasharray="2 5"/><text x="{X0-10}" y="{y+3:.1f}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{MUTED}">{round(mx*(1-g/3))}</text>'
     s += f'<path d="{area}" fill="url(#ar)"/><path d="{line}" fill="none" stroke="{EMBER}" stroke-width="2.2" stroke-linecap="round" filter="url(#gl)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.6s" fill="freeze"/></path>'
     bx, by = pts[best]; s += f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="4.5" fill="{EMBER}" filter="url(#gl)"><animate attributeName="r" values="4;6.5;4" dur="2.8s" repeatCount="indefinite"/></circle>'
     s += f'<text x="{min(bx, X1-60):.1f}" y="{max(by-12, 62):.1f}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{INK}">{vals[best]}</text>'
-    last = None
+    last = None; k = 0
     for i in range(ncol):
         m = wd0[i].month
-        if m != last and i < ncol - 2: s += f'<text x="{pts[i][0]:.1f}" y="196" font-family="{SERIF}" font-size="9" letter-spacing="1" fill="{MUTED}">{wd0[i].strftime("%b").upper()}</text>'; last = m
+        if m != last and i < ncol - 2:
+            k += 1
+            if W >= 500 or k % 2: s += f'<text x="{pts[i][0]:.1f}" y="{H-18}" font-family="{SERIF}" font-size="9" letter-spacing="1" fill="{MUTED}">{wd0[i].strftime("%b").upper()}</text>'
+            last = m
     return s + "</svg>"
 
-def card_time(d):
-    t = d["time"]; items = t["items"]
-    s = frame(760, 64 + 34 * len(items) + 14, "Projects", f'@{d["login"]} · {t["span"]} · {t["source"]}' + (" · preview data" if d["preview"] else ""))
+def time_height(d): return max(200, 64 + 40 * len(d["time"]["items"]) + 14)
+
+def card_time(d, W=376):
+    t = d["time"]; items = t["items"]; H = time_height(d)
+    span = {"last year": "1 year"}.get(t["span"], t["span"].replace("last ", ""))
+    right = f"{span} · preview" if d["preview"] else f'{span} · {"commits" if "commits" in t["source"] else t["source"]}'
+    s = frame(W, H, "Projects", right)
     s += f'<defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#8a0c18"/><stop offset="1" stop-color="{EMBER}"/></linearGradient></defs>'
-    BX, BW = 372, 280
+    BX, BW = 34, W - 68
     for i, it in enumerate(items):
-        y = 82 + i * 34; w = max(6, BW * min(it["percent"], 100) / 100); name = it["name"] if len(it["name"]) <= 24 else it["name"][:22] + "…"
-        s += (f'<text x="34" y="{y+4}" font-family="{SERIF}" font-size="13.5" fill="{INK}">{esc(name)}</text>'
-              f'<text x="230" y="{y+4}" font-family="{MONO}" font-size="12" fill="{MUTED}">{esc(it["text"])}</text>'
-              f'<rect x="{BX}" y="{y-6}" width="{BW}" height="12" rx="6" fill="#150608" stroke="#2a0a0e"/>'
-              f'<rect x="{BX}" y="{y-6}" width="{w:.1f}" height="12" rx="6" fill="url(#tb)"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" begin="{i*.12:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect>'
-              f'<text x="726" y="{y+4}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{INK}">{it["percent"]:.2f}%</text>')
+        y = 70 + i * 40; w = max(6, BW * min(it["percent"], 100) / 100); name = it["name"] if len(it["name"]) <= 20 else it["name"][:19] + "…"
+        s += (f'<text x="{BX}" y="{y+4}" font-family="{SERIF}" font-size="13.5" fill="{INK}">{esc(name)}</text>'
+              f'<text x="{W-34}" y="{y+4}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(it["text"])} · {it["percent"]:.2f}%</text>'
+              f'<rect x="{BX}" y="{y+12}" width="{BW}" height="8" rx="4" fill="#150608" stroke="#2a0a0e"/>'
+              f'<rect x="{BX}" y="{y+12}" width="{w:.1f}" height="8" rx="4" fill="url(#tb)"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" begin="{i*.12:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect>')
     return s + "</svg>"
 
 def card_project(r, d):
@@ -250,10 +261,15 @@ def main():
     d = sample(login) if a.sample else fetch(login, os.environ["GH_TOKEN"])
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("project-*.svg"): f.unlink()
-    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d), "activity.svg": card_activity(d)}
+    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d)}
     show_time = bool(SHOW_PROJECTS and not a.no_projects and d.get("time") and d["time"]["items"])
-    if show_time: files["projects-time.svg"] = card_time(d)
-    elif (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
+    if show_time:
+        files["projects-time.svg"] = card_time(d)
+        files["activity.svg"] = card_activity(d, 376, time_height(d))
+    else:
+        if (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
+        if SHOW_ACTIVITY: files["activity.svg"] = card_activity(d)
+        elif (OUT / "activity.svg").exists(): (OUT / "activity.svg").unlink()
     picks = [r for r in d["repos"] if not r["fork"] and not r["archived"] and r["name"].lower() != login.lower()]
     picks = sorted(picks, key=lambda r: (-r["stars"], r["pushed"]), reverse=False)
     picks = sorted(picks, key=lambda r: (r["stars"], r["pushed"]), reverse=True)[:4]
@@ -265,8 +281,10 @@ def main():
     if rd:
         t = rd.read_text(encoding="utf-8")
         t2 = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda m: block, t, flags=re.S)
-        img = '<img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="760" />' if show_time else ""
-        t2 = re.sub(r"<!--TIMEPROJ:START-->.*?<!--TIMEPROJ:END-->", lambda m: f"<!--TIMEPROJ:START-->{img}<!--TIMEPROJ:END-->", t2, flags=re.S)
+        if show_time: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="376" />\n  <img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="376" />\n</div>'
+        elif SHOW_ACTIVITY: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />\n</div>'
+        else: blk = ""
+        t2 = re.sub(r"<!--ACTIVITY:START-->.*?<!--ACTIVITY:END-->", lambda m: f"<!--ACTIVITY:START-->\n{blk}\n<!--ACTIVITY:END-->", t2, flags=re.S)
         if t2 != t: rd.write_text(t2, encoding="utf-8")
     print("wrote", ", ".join(files))
 

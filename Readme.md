@@ -82,11 +82,11 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 
 <div align="center">
   <img src="./assets/generated/contributions.svg" alt="Contribution heatmap" width="760" />
-  <br />
-  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />
-  <br />
-  <!--TIMEPROJ:START--><img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="760" /><!--TIMEPROJ:END-->
 </div>
+
+<!--ACTIVITY:START-->
+
+<!--ACTIVITY:END-->
 
 <div align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
