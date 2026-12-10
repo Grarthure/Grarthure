@@ -8,8 +8,7 @@ Preview:  python3 scripts/generate_cards.py --sample
 Projects card (time per project):
   WAKATIME_API_KEY=...  -> hours per project from WakaTime (WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year)
   no key                -> falls back to commits per public repository (last year)
-  SHOW_PROJECTS=True    -> shows the card next to the weekly Activity card (off by default)
-  SHOW_ACTIVITY=True    -> shows the weekly Activity card on its own (off by default)
+  SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
 """
 import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request
 from collections import defaultdict
@@ -23,8 +22,7 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 LANG_COLORS = ["#d3202c", "#ff5a3a", "#9d1220", "#ff8f5a", "#6e0c18", "#c9784f", "#4a0810", "#8a7476"]
 HEAT = ["#1b0709", "#4a0810", "#8a0c18", "#d3202c", "#ff6a3d"]
 esc = lambda s: html.escape(str(s), quote=True)
-SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
-SHOW_ACTIVITY = os.environ.get("SHOW_ACTIVITY", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
+SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "True").strip().lower() not in ("false", "0", "no", "off")
 WAKA_RANGE = os.environ.get("WAKATIME_RANGE", "last_7_days")
 
 # ---------------------------------------------------------------- data
@@ -261,15 +259,12 @@ def main():
     d = sample(login) if a.sample else fetch(login, os.environ["GH_TOKEN"])
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("project-*.svg"): f.unlink()
-    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d)}
+    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d), "activity.svg": card_activity(d)}
     show_time = bool(SHOW_PROJECTS and not a.no_projects and d.get("time") and d["time"]["items"])
     if show_time:
         files["projects-time.svg"] = card_time(d)
         files["activity.svg"] = card_activity(d, 376, time_height(d))
-    else:
-        if (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
-        if SHOW_ACTIVITY: files["activity.svg"] = card_activity(d)
-        elif (OUT / "activity.svg").exists(): (OUT / "activity.svg").unlink()
+    elif (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
     picks = [r for r in d["repos"] if not r["fork"] and not r["archived"] and r["name"].lower() != login.lower()]
     picks = sorted(picks, key=lambda r: (-r["stars"], r["pushed"]), reverse=False)
     picks = sorted(picks, key=lambda r: (r["stars"], r["pushed"]), reverse=True)[:4]
@@ -282,8 +277,7 @@ def main():
         t = rd.read_text(encoding="utf-8")
         t2 = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda m: block, t, flags=re.S)
         if show_time: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="376" />\n  <img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="376" />\n</div>'
-        elif SHOW_ACTIVITY: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />\n</div>'
-        else: blk = ""
+        else: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />\n</div>'
         t2 = re.sub(r"<!--ACTIVITY:START-->.*?<!--ACTIVITY:END-->", lambda m: f"<!--ACTIVITY:START-->\n{blk}\n<!--ACTIVITY:END-->", t2, flags=re.S)
         if t2 != t: rd.write_text(t2, encoding="utf-8")
     print("wrote", ", ".join(files))
