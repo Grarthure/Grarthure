@@ -98,7 +98,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 ## Selected work
 
 <!--PROJECTS:START-->
-<table align="center"><tr><td align="center"><a href="https://github.com/Grarthure/Persona"><img src="./assets/generated/project-1.svg" width="372" alt="Persona"/></a></td><td align="center"><a href="https://github.com/Grarthure/Jarvice"><img src="./assets/generated/project-2.svg" width="372" alt="Jarvice"/></a></td></tr><tr><td align="center"><a href="https://github.com/Grarthure/Airplane-patrol-game"><img src="./assets/generated/project-3.svg" width="372" alt="Airplane-patrol-game"/></a></td></tr></table>
+<table align="center"><tr><td align="center"><a href="https://github.com/Grarthure/Persona"><img src="./assets/generated/project-1.svg" width="372" alt="Persona"/></a></td><td align="center"><a href="https://github.com/Grarthure/Jarvice"><img src="./assets/generated/project-2.svg" width="372" alt="Jarvice"/></a></td></tr><tr><td align="center"><a href="https://github.com/Grarthure/Dandelions"><img src="./assets/generated/project-3.svg" width="372" alt="Dandelions"/></a></td><td align="center"><a href="https://github.com/Grarthure/Airplane-patrol-game"><img src="./assets/generated/project-4.svg" width="372" alt="Airplane-patrol-game"/></a></td></tr></table>
 <!--PROJECTS:END-->
 
 <div align="center">
