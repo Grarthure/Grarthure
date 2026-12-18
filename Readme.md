@@ -85,11 +85,20 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <!--ACTIVITY:START-->
-<div align="center">
-  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="376" />
-  <img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="376" />
-</div>
+
 <!--ACTIVITY:END-->
+
+<div align="center">
+  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
+</div>
+
+## Learning in public
+
+<!--DEVCARD:START-->
+<div align="center">
+  <a href="https://daily.dev/eshkuvvatofff"><img src="https://api.daily.dev/devcards/v2/3kDgMwQI3IXCyWj7ii18s.png?type=wide&r=2ez" width="652" alt="Asliddin's Dev Card" /></a>
+</div>
+<!--DEVCARD:END-->
 
 <div align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
@@ -98,7 +107,7 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 ## Selected work
 
 <!--PROJECTS:START-->
-<table align="center"><tr><td align="center"><a href="https://github.com/Grarthure/Persona"><img src="./assets/generated/project-1.svg" width="372" alt="Persona"/></a></td><td align="center"><a href="https://github.com/Grarthure/Airplane-patrol-game"><img src="./assets/generated/project-2.svg" width="372" alt="Airplane-patrol-game"/></a></td></tr></table>
+<table align="center"><tr><td align="center"><a href="https://github.com/Grarthure/Persona"><img src="./assets/generated/project-1.svg" width="372" alt="Persona"/></a></td><td align="center"><a href="https://github.com/Grarthure/Jarvice"><img src="./assets/generated/project-2.svg" width="372" alt="Jarvice"/></a></td></tr><tr><td align="center"><a href="https://github.com/Grarthure/Dandelions"><img src="./assets/generated/project-3.svg" width="372" alt="Dandelions"/></a></td><td align="center"><a href="https://github.com/Grarthure/Airplane-patrol-game"><img src="./assets/generated/project-4.svg" width="372" alt="Airplane-patrol-game"/></a></td></tr></table>
 <!--PROJECTS:END-->
 
 <div align="center">

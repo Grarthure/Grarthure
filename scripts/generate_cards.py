@@ -5,13 +5,16 @@ project cards) from GitHub data and refreshes the project block in README.md.
 Live:     GH_TOKEN=... python3 scripts/generate_cards.py --login YOUR_LOGIN
 Preview:  python3 scripts/generate_cards.py --sample
 
+DevCard (daily.dev reading stats, recoloured to the crimson theme):
+  DEVCARD_ID=...  DAILYDEV_USERNAME=...   (or --devcard-file card.png to use a local PNG)
+
 Projects card (time per project):
-  WAKATIME_USER=...     -> hours from WakaTime's public profile (username or user id; needs "Display languages publicly").
-                           Shows projects if WakaTime makes them public, otherwise languages. WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year
-  no user               -> falls back to commits per public repository (last year)
-  SHOW_PROJECTS=False   -> hides the card (or pass --no-projects)
+  WAKATIME_API_KEY=...  -> hours per project from WakaTime (WAKATIME_RANGE: last_7_days | last_30_days | last_6_months | last_year)
+  no key                -> falls back to commits per public repository (last year)
+  SHOW_PROJECTS=True    -> shows the card next to the weekly Activity card (off by default)
+  SHOW_ACTIVITY=True    -> shows the weekly Activity card on its own (off by default)
 """
-import argparse, base64, datetime as dt, html, json, math, os, random, re, textwrap, time, urllib.request, urllib.error, urllib.parse
+import argparse, base64, datetime as dt, html, json, math, os, random, re, struct, textwrap, time, urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -23,7 +26,10 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 LANG_COLORS = ["#d3202c", "#ff5a3a", "#9d1220", "#ff8f5a", "#6e0c18", "#c9784f", "#4a0810", "#8a7476"]
 HEAT = ["#1b0709", "#4a0810", "#8a0c18", "#d3202c", "#ff6a3d"]
 esc = lambda s: html.escape(str(s), quote=True)
-SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "True").strip().lower() not in ("false", "0", "no", "off")
+SHOW_PROJECTS = os.environ.get("SHOW_PROJECTS", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
+DEVCARD_ID = os.environ.get("DEVCARD_ID", "").strip()          # daily.dev DevCard id (the part before .png in the card URL)
+DAILY_USER = os.environ.get("DAILYDEV_USERNAME", "").strip()   # daily.dev username (link target)
+SHOW_ACTIVITY = os.environ.get("SHOW_ACTIVITY", "False").strip().lower() in ("true", "1", "yes", "on")   # off by default
 WAKA_RANGE = os.environ.get("WAKATIME_RANGE", "last_7_days")
 
 # ---------------------------------------------------------------- data
@@ -52,11 +58,9 @@ def fetch(login, token):
         repos=[dict(name=r["name"], description=r["description"] or "", stars=r["stargazerCount"], forks=r["forkCount"], pushed=r["pushedAt"][:10],
                     url=r["url"], lang=(r["primaryLanguage"] or {}).get("name", ""), fork=r["isFork"], archived=r["isArchived"]) for r in repos])
     res["time"] = None
-    waka_user = os.environ.get("WAKATIME_USER", "").strip().lstrip("@")
-    if waka_user:
-        try: res["time"] = fetch_wakatime(waka_user)
-        except urllib.error.HTTPError as e:  # print the body so a 403 shows whether it's the key or Cloudflare
-            print("WakaTime unavailable:", e, "|", e.read()[:400].decode("utf-8", "replace"))
+    key = os.environ.get("WAKATIME_API_KEY", "").strip()
+    if key:
+        try: res["time"] = fetch_wakatime(key)
         except Exception as e: print("WakaTime unavailable, using GitHub commits instead:", e)
     if not res["time"]:
         res["time"] = github_time(u["contributionsCollection"]["commitContributionsByRepository"])
@@ -67,31 +71,19 @@ def fmt_secs(sec):
     return " ".join(x for x in (f"{h} hr{'s' if h != 1 else ''}" if h else "", f"{m} min{'s' if m != 1 else ''}" if m or not h else "") if x)
 
 def parse_wakatime(js, limit=5):
-    data = js.get("data") or {}
-    for field, title in (("projects", "Projects"), ("languages", "Languages")):  # public profiles usually expose languages only
-        rows = [p for p in data.get(field) or [] if p.get("total_seconds", 0) > 0 and p.get("name")]
-        items = [dict(name=p["name"], text=p.get("text") or fmt_secs(p["total_seconds"]), percent=float(p.get("percent") or 0), seconds=p["total_seconds"]) for p in rows[:limit]]
-        if items: return dict(source="WakaTime", title=title, span=WAKA_RANGE.replace("_", " "), items=items)
-    return None
+    rows = [p for p in (js.get("data") or {}).get("projects") or [] if p.get("total_seconds", 0) > 0 and p.get("name")]
+    items = [dict(name=p["name"], text=p.get("text") or fmt_secs(p["total_seconds"]), percent=float(p.get("percent") or 0), seconds=p["total_seconds"]) for p in rows[:limit]]
+    return dict(source="WakaTime", span=WAKA_RANGE.replace("_", " "), items=items) if items else None
 
-def fetch_wakatime(user):
-    # WakaTime no longer accepts secret API keys outside editor plugins, so read the public profile instead
-    req = urllib.request.Request(
-        f"https://wakatime.com/api/v1/users/{urllib.parse.quote(user)}/stats/{WAKA_RANGE}",
-        headers={
-            "User-Agent": "Mozilla/5.0",
-            "Accept": "application/json",
-        },
-    )
-    for _ in range(5):
-        with urllib.request.urlopen(req, timeout=40) as r:
-            status, js = r.status, json.load(r)
+def fetch_wakatime(key):
+    req = urllib.request.Request(f"https://wakatime.com/api/v1/users/current/stats/{WAKA_RANGE}",
+        headers={"Authorization": "Basic " + base64.b64encode(key.encode()).decode(), "User-Agent": "profile-cards"})
+    for _ in range(5):  # WakaTime answers 202 while it is still computing the stats
+        with urllib.request.urlopen(req, timeout=40) as r: status, js = r.status, json.load(r)
         out = parse_wakatime(js) if status == 200 else None
-        if out:
-            return out
+        if out: return out
         time.sleep(6)
     return None
-
 
 def github_time(cbr, limit=5):
     rows = sorted(((x["repository"]["name"], x["contributions"]["totalCount"]) for x in cbr if not x["repository"]["isPrivate"]), key=lambda t: -t[1])[:limit]
@@ -242,7 +234,7 @@ def card_time(d, W=376):
     t = d["time"]; items = t["items"]; H = time_height(d)
     span = {"last year": "1 year"}.get(t["span"], t["span"].replace("last ", ""))
     right = f"{span} · preview" if d["preview"] else f'{span} · {"commits" if "commits" in t["source"] else t["source"]}'
-    s = frame(W, H, t.get("title", "Projects"), right)
+    s = frame(W, H, "Projects", right)
     s += f'<defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#8a0c18"/><stop offset="1" stop-color="{EMBER}"/></linearGradient></defs>'
     BX, BW = 34, W - 68
     for i, it in enumerate(items):
@@ -251,6 +243,27 @@ def card_time(d, W=376):
               f'<text x="{W-34}" y="{y+4}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(it["text"])} · {it["percent"]:.2f}%</text>'
               f'<rect x="{BX}" y="{y+12}" width="{BW}" height="8" rx="4" fill="#150608" stroke="#2a0a0e"/>'
               f'<rect x="{BX}" y="{y+12}" width="{w:.1f}" height="8" rx="4" fill="url(#tb)"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" begin="{i*.12:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1" keyTimes="0;1"/></rect>')
+    return s + "</svg>"
+
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
+
+def fetch_devcard(dc_id):
+    req = urllib.request.Request(f"https://api.daily.dev/devcards/v2/{dc_id}.png?type=wide&r={int(time.time())}", headers={"User-Agent": "profile-cards"})
+    with urllib.request.urlopen(req, timeout=40) as r: b = r.read()
+    if b[:8] != PNG_SIG: raise ValueError("daily.dev did not return a PNG")
+    return b
+
+def card_devcard(png, W=720):
+    """Wraps the official DevCard PNG in the crimson frame and recolours it to black/red (luminance -> duotone)."""
+    pw, ph = struct.unpack(">II", png[16:24]); iw = W - 68; ih = round(iw * ph / pw); H = 62 + ih + 30
+    uri = "data:image/png;base64," + base64.b64encode(png).decode()
+    s = frame(W, H, "daily.dev", f"@{DAILY_USER or 'daily.dev'} · reading stats")
+    s += ('<defs><filter id="duo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">'
+          '<feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>'
+          '<feComponentTransfer><feFuncR type="table" tableValues=".035 .5 .83 1"/><feFuncG type="table" tableValues=".01 .035 .13 .74"/><feFuncB type="table" tableValues=".02 .06 .17 .6"/></feComponentTransfer></filter>'
+          f'<clipPath id="dc"><rect x="34" y="62" width="{iw}" height="{ih}" rx="10"/></clipPath></defs>'
+          f'<g clip-path="url(#dc)"><image x="34" y="62" width="{iw}" height="{ih}" href="{uri}" preserveAspectRatio="xMidYMid slice" filter="url(#duo)"/></g>'
+          f'<rect x="34.5" y="62.5" width="{iw-1}" height="{ih-1}" rx="10" fill="none" stroke="{EDGE}"/>')
     return s + "</svg>"
 
 def card_project(r, d):
@@ -269,17 +282,26 @@ def card_project(r, d):
 
 # ---------------------------------------------------------------- main
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--login"); ap.add_argument("--sample", action="store_true"); ap.add_argument("--no-projects", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--login"); ap.add_argument("--sample", action="store_true"); ap.add_argument("--no-projects", action="store_true"); ap.add_argument("--devcard-file"); a = ap.parse_args()
     login = a.login or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Grarthure"
     d = sample(login) if a.sample else fetch(login, os.environ["GH_TOKEN"])
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("project-*.svg"): f.unlink()
-    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d), "activity.svg": card_activity(d)}
+    files = {"stats.svg": card_stats(d), "languages.svg": card_languages(d), "contributions.svg": card_heatmap(d)}
     show_time = bool(SHOW_PROJECTS and not a.no_projects and d.get("time") and d["time"]["items"])
     if show_time:
         files["projects-time.svg"] = card_time(d)
         files["activity.svg"] = card_activity(d, 376, time_height(d))
-    elif (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
+    else:
+        if (OUT / "projects-time.svg").exists(): (OUT / "projects-time.svg").unlink()
+        if SHOW_ACTIVITY: files["activity.svg"] = card_activity(d)
+        elif (OUT / "activity.svg").exists(): (OUT / "activity.svg").unlink()
+    png = None
+    try:
+        if a.devcard_file: png = Path(a.devcard_file).read_bytes()
+        elif DEVCARD_ID: png = fetch_devcard(DEVCARD_ID)
+    except Exception as e: print("DevCard unavailable, keeping the previous card:", e)
+    if png: files["devcard.svg"] = card_devcard(png)
     picks = [r for r in d["repos"] if not r["fork"] and not r["archived"] and r["name"].lower() != login.lower()]
     picks = sorted(picks, key=lambda r: (-r["stars"], r["pushed"]), reverse=False)
     picks = sorted(picks, key=lambda r: (r["stars"], r["pushed"]), reverse=True)[:4]
@@ -292,8 +314,10 @@ def main():
         t = rd.read_text(encoding="utf-8")
         t2 = re.sub(r"<!--PROJECTS:START-->.*?<!--PROJECTS:END-->", lambda m: block, t, flags=re.S)
         if show_time: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="376" />\n  <img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="376" />\n</div>'
-        else: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />\n</div>'
+        elif SHOW_ACTIVITY: blk = '<div align="center">\n  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="760" />\n</div>'
+        else: blk = ""
         t2 = re.sub(r"<!--ACTIVITY:START-->.*?<!--ACTIVITY:END-->", lambda m: f"<!--ACTIVITY:START-->\n{blk}\n<!--ACTIVITY:END-->", t2, flags=re.S)
+        if png: t2 = re.sub(r"<!--DEVCARD:START-->.*?<!--DEVCARD:END-->", lambda m: f'<!--DEVCARD:START-->\n<div align="center">\n  <a href="https://daily.dev/{DAILY_USER}"><img src="./assets/generated/devcard.svg" alt="daily.dev DevCard" width="720" /></a>\n</div>\n<!--DEVCARD:END-->', t2, flags=re.S)
         if t2 != t: rd.write_text(t2, encoding="utf-8")
     print("wrote", ", ".join(files))
 
