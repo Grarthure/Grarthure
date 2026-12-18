@@ -85,20 +85,11 @@ Focused on scalable frontend architecture, reusable component systems, web perfo
 </div>
 
 <!--ACTIVITY:START-->
-
+<div align="center">
+  <img src="./assets/generated/activity.svg" alt="Weekly activity" width="376" />
+  <img src="./assets/generated/projects-time.svg" alt="Time spent on projects" width="376" />
+</div>
 <!--ACTIVITY:END-->
-
-<div align="center">
-  <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
-</div>
-
-## Learning in public
-
-<!--DEVCARD:START-->
-<div align="center">
-  <a href="https://daily.dev/eshkuvvatofff"><img src="https://api.daily.dev/devcards/v2/3kDgMwQI3IXCyWj7ii18s.png?type=wide&r=2ez" width="652" alt="Asliddin's Dev Card" /></a>
-</div>
-<!--DEVCARD:END-->
 
 <div align="center">
   <img src="./assets/flora-divider.svg" alt="Spider lily divider" width="440" />
